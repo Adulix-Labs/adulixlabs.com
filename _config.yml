@@ -1,0 +1,11 @@
+# Built by GitHub Pages (Jekyll). No plugins, no analytics, no third-party requests.
+title: Adulix Labs
+description: Small, private apps that keep your data on your device.
+url: https://adulixlabs.com
+contact_email: apps@adulixlabs.com
+markdown: kramdown
+kramdown:
+  auto_ids: true
+exclude:
+  - README.md
+  - LICENSE

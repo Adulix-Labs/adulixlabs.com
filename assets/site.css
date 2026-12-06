@@ -1,0 +1,302 @@
+/*
+ * adulixlabs.com: one stylesheet, no JavaScript, no third-party requests.
+ * Adulix Labs pages are neutral (ink on cream); an app's pages set its accent with a body class
+ * (e.g. .app-quilla), so each app keeps its own identity.
+ */
+
+@font-face {
+  font-family: "Nunito";
+  src: url("/assets/fonts/nunito-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f7f5ef;
+  --surface: #ffffff;
+  --text: #1f2a24;
+  --muted: #5c6b62;
+  --divider: rgb(31 42 36 / 0.1);
+  --accent: #1f2a24;
+  --on-accent: #ffffff;
+  --radius: 20px;
+  --measure: 40rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #141a17;
+    --surface: #1c2420;
+    --text: #e8ede9;
+    --muted: #9aaaa0;
+    --divider: rgb(232 237 233 / 0.12);
+    --accent: #e8ede9;
+    --on-accent: #141a17;
+  }
+}
+
+/* Quilla's brand (brand/README.md in the Quilla repo): deep sage, mid sage on dark. */
+.app-quilla {
+  --accent: #3f6b52;
+  --on-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  .app-quilla {
+    --accent: #7fa68a;
+    --on-accent: #141a17;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Nunito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  /* Keeps the footer at the bottom of short pages. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--measure) + 2.5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Header and footer */
+.site-header {
+  padding-block: 1.5rem;
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+.wordmark {
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-decoration: none;
+}
+.wordmark span {
+  font-weight: 500;
+  color: var(--muted);
+}
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+.site-header nav a:hover {
+  color: var(--text);
+}
+
+main {
+  flex: 1;
+  padding-block: 2rem 4rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--divider);
+  padding-block: 2rem 3rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.site-footer p {
+  margin: 0.25rem 0;
+}
+.site-footer a {
+  color: inherit;
+}
+
+/* Type */
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2rem, 1.4rem + 3vw, 3rem);
+  font-weight: 800;
+  margin: 0 0 1rem;
+}
+h2 {
+  font-size: 1.375rem;
+  font-weight: 750;
+  margin: 2.5rem 0 0.75rem;
+}
+h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 1.75rem 0 0.5rem;
+}
+.lead {
+  font-size: 1.25rem;
+  color: var(--muted);
+  margin: 0 0 2rem;
+  text-wrap: pretty;
+}
+.muted {
+  color: var(--muted);
+}
+ul {
+  padding-left: 1.25rem;
+}
+li + li {
+  margin-top: 0.35rem;
+}
+
+/* App cards (home page) */
+.apps {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+.app-card {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  color: inherit;
+  text-decoration: none;
+}
+.app-card:hover {
+  border-color: var(--muted);
+}
+.app-card img {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 22%;
+}
+.app-card strong {
+  display: block;
+  font-size: 1.125rem;
+}
+.app-card span {
+  color: var(--muted);
+}
+
+/* App page */
+.app-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.app-hero img {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 22%;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.08);
+}
+.app-hero h1 {
+  margin: 0;
+}
+.badge {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.badge[aria-disabled="true"] {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--divider);
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+}
+.features li {
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+}
+.features strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.note {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--divider);
+  color: var(--muted);
+}
+
+/* Policy pages */
+.policy .effective {
+  color: var(--muted);
+  margin-top: -0.5rem;
+}
+.app-hero .tagline {
+  margin: 0;
+  color: var(--muted);
+}
